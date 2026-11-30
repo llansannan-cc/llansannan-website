@@ -1,11 +1,11 @@
 {
   "items": [
     {
-      "date": "2026-09-01",
-      "title_cy": "Gwefan newydd ar y ffordd",
-      "title_en": "New website coming soon",
-      "body_cy": "Mae Cyngor Cymuned Llansannan yn datblygu gwefan newydd ar gyfer y gymuned.",
-      "body_en": "Llansannan Community Council is developing a new website for the community.",
+      "date": "2026-11-30",
+      "title_cy": "Gwefan gymunedol newydd Llansannan ar y ffordd",
+      "title_en": "New Llansannan community website coming soon",
+      "body_cy": "Mae gwefan gymunedol newydd i Lansannan a Bro Aled ar y ffordd. Bydd yn le i bawb yn yr ardal rannu eu newyddion a'u digwyddiadau eu hunain, gan gynnwys clybiau, grwpiau, busnesau ac eglwysi. Cadwch lygad ar y dudalen hon am y newyddion diweddaraf.",
+      "body_en": "A new community website for Llansannan and Bro Aled is coming soon. It will be a place for everyone in the area to post their own news and events, including clubs, groups, businesses and churches. Keep an eye on this page for updates.",
       "featured": true,
       "expires": null
     }

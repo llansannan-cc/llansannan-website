@@ -41,6 +41,9 @@ export default {
       // Belt and braces: the admin tool should always be fetched fresh,
       // not cached anywhere between deploys.
       headers.set('Cache-Control', 'no-store');
+      // Keep the admin out of search results (robots.txt alone only asks
+      // crawlers not to visit; this tells them not to index it).
+      headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
       return new Response(response.body, {
         status: response.status,
         statusText: response.statusText,
