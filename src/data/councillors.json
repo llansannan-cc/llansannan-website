@@ -32,7 +32,7 @@
     },
     {
       "name": "Vacancy",
-      "role": "councillor",
+      "role": "vacant",
       "ward": "bylchau",
       "active": false
     },
