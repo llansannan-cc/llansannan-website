@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "meeting_type_cy": "Is-Bwyllgor Cyllid Y Cyngor",
+      "meeting_type_en": "Council Finance Sub Committee",
+      "meeting_date": "2026-11-30",
+      "status": "approved",
+      "minutes_en_file": "/documents/uploads/cofnodion-30-11-26-english-.docx.pdf",
+      "minutes_cy_file": "/documents/uploads/cofnodion-30-11-26-cymraeg-.docx.pdf"
+    },
+    {
       "meeting_type_cy": "Cyfarfod Cyffredin",
       "meeting_type_en": "Ordinary Meeting",
       "meeting_date": "2026-11-11",
