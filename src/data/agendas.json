@@ -2,6 +2,12 @@
   "items": [
     {
       "meeting_type_cy": "Cyfarfod Cyffredin",
+      "meeting_type_en": "Finance Committee",
+      "meeting_date": "2026-11-30",
+      "agenda_en_file": "/documents/uploads/agenda-30-11-2026-cc-llansannan-is-bwyllgor-cyllid.docx.pdf"
+    },
+    {
+      "meeting_type_cy": "Cyfarfod Cyffredin",
       "meeting_type_en": "Ordinary Meeting",
       "meeting_date": "2026-11-11",
       "agenda_en_file": "/documents/uploads/agenda-11_11_2026-cc-llansannan.pdf",
