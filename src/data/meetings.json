@@ -1,6 +1,14 @@
 {
   "schedule_2026": [
     {
+      "type_cy": "Cyfarfod Cyffredin",
+      "type_en": "Ordinary Meeting",
+      "time": "18:30",
+      "date": "2026-12-09",
+      "location_cy": "Canolfan Addysg Bro Aled",
+      "location_en": "Canolfan Addysg Bro Aled"
+    },
+    {
       "date": "2026-01-14",
       "type_cy": "Cyfarfod Cyffredin",
       "type_en": "Ordinary Meeting",
