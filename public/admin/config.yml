@@ -211,7 +211,7 @@ collections:
                   - { label: "Bylchau Ward", value: "bylchau" }
                   - { label: "Groes Ward", value: "groes" }
                   - { label: "Bryn Rhyd-yr-Arian Ward", value: "bryn-rhyd-yr-arian" }
-                  - { label: "Council Staff (not ward-elected, e.g. Clerk)", value: "staff" }
+                  - { label: "Council Staff (not a ward member, e.g. Clerk)", value: "staff" }
               - name: "party"
                 label: "Political party"
                 widget: "string"
