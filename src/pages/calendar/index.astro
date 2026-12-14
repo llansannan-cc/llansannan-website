@@ -2,8 +2,9 @@
 import Layout from '../../layouts/Layout.astro';
 import meetings from '../../data/meetings.json';
 import events from '../../data/events.json';
+import settings from '../../data/site-settings.json';
 import { monthNamesEn, monthNamesCy, formatDateBilingual } from '../../lib/dates';
-import { computeStatuses, londonNow } from '../../lib/meetings';
+import { computeStatuses, buildSchedule, londonNow } from '../../lib/meetings';
 
 type CalItem = {
   iso: string;
@@ -21,7 +22,7 @@ type CalItem = {
   description_en?: string;
 };
 
-const meetingItems: CalItem[] = computeStatuses(meetings.schedule_2026).map((m): CalItem => {
+const meetingItems: CalItem[] = computeStatuses(buildSchedule(meetings.schedule_2026, settings.meeting_defaults)).map((m): CalItem => {
   const { cy: date_cy, en: date_en } = formatDateBilingual(m.date);
   return {
     iso: m.date, kind: 'meeting', time: m.time, status: m.status, end: m.end,

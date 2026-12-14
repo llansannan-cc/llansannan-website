@@ -3,9 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import meetings from '../../data/meetings.json';
 import settings from '../../data/site-settings.json';
 import { formatDateBilingual } from '../../lib/dates';
-import { computeStatuses } from '../../lib/meetings';
+import { computeStatuses, buildSchedule } from '../../lib/meetings';
 
-const scheduled = computeStatuses(meetings.schedule_2026).slice().reverse();
+const scheduled = computeStatuses(buildSchedule(meetings.schedule_2026, settings.meeting_defaults)).slice().reverse();
 const yearShown = (scheduled.find(m => m.status === 'next') ?? scheduled[0])?.date.slice(0, 4) ?? '';
 ---
 <Layout title_cy="Dyddiadau Cyfarfodydd" title_en="Meeting Dates">

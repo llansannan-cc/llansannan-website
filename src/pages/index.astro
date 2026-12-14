@@ -5,7 +5,7 @@ import settings from '../data/site-settings.json';
 import minutes from '../data/minutes.json';
 import news from '../data/news.json';
 import meetings from '../data/meetings.json';
-import { computeStatuses, londonNow } from '../lib/meetings';
+import { computeStatuses, buildSchedule, londonNow } from '../lib/meetings';
 import councillors from '../data/councillors.json';
 import { ROLE_LABELS } from '../data/people-lookups.js';
 import { formatDateBilingual } from '../lib/dates';
@@ -18,7 +18,7 @@ const { site } = config;
 // of sync with the Meetings page. Prefers the meeting marked "Next meeting"
 // in the CMS; falls back to the soonest future date if that flag is ever
 // left unset.
-const scheduled = computeStatuses(meetings.schedule_2026);
+const scheduled = computeStatuses(buildSchedule(meetings.schedule_2026, settings.meeting_defaults));
 const nextMeetingEntry = scheduled.find(m => m.status === 'next') ?? null;
 const fmt = (m) => {
   const d = formatDateBilingual(m.date);

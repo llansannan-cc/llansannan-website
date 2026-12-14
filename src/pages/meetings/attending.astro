@@ -2,6 +2,16 @@
 import Layout from '../../layouts/Layout.astro';
 import settings from '../../data/site-settings.json';
 const { council, meeting_defaults } = settings;
+
+// Describe the regular pattern from Site Settings, e.g. "the second Wednesday of each month at 7pm".
+const weeksEn = ['', 'first', 'second', 'third', 'fourth'];
+const weeksCy = ['', 'cyntaf', 'ail', 'trydydd', 'pedwerydd'];
+const daysEn = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const daysCy = ['', 'Llun', 'Mawrth', 'Mercher', 'Iau', 'Gwener'];
+const wk = Number(meeting_defaults.regular_week), dy = Number(meeting_defaults.regular_weekday);
+const [hh, mm] = (meeting_defaults.regular_time || '19:00').split(':').map(Number);
+const timeEn = `${hh > 12 ? hh - 12 : hh}${mm ? ':' + String(mm).padStart(2, '0') : ''}${hh >= 12 ? 'pm' : 'am'}`;
+const hasPattern = meeting_defaults.auto_schedule !== false && weeksEn[wk] && daysEn[dy];
 ---
 <Layout title_cy="Mynychu Cyfarfodydd" title_en="Attending Meetings">
   <div class="page-banner"><h1><span lang="cy">Mynychu Cyfarfodydd</span><span lang="en">Attending Meetings</span></h1></div>
@@ -13,8 +23,8 @@ const { council, meeting_defaults } = settings;
     <p lang="en">Council meetings are open to the public, and residents are welcome to come along and see how the Council works. You do not need to register in advance.</p>
 
     <h3 class="sub-sh"><span lang="cy">Pryd a ble</span><span lang="en">When and where</span></h3>
-    <p lang="cy">Mae'r Cyngor fel arfer yn cyfarfod unwaith y mis. Gweler y dudalen <a href="/meetings/">Dyddiadau</a> am y dyddiad, yr amser a'r lleoliad. Y lleoliad arferol yw {meeting_defaults.location_cy}, ond weithiau cynhelir cyfarfod mewn man arall, felly gwiriwch bob tro.</p>
-    <p lang="en">The Council usually meets once a month. See the <a href="/meetings/">Dates</a> page for the date, time and venue. The usual venue is {meeting_defaults.location_en}, but a meeting is sometimes held elsewhere, so please check each time.</p>
+    <p lang="cy">Mae'r Cyngor fel arfer yn cyfarfod {hasPattern ? `ar ${weeksCy[wk]} ddydd ${daysCy[dy]} bob mis am ${meeting_defaults.regular_time}` : 'unwaith y mis'}. Gweler y dudalen <a href="/meetings/">Dyddiadau</a> am y dyddiad, yr amser a'r lleoliad. Y lleoliad arferol yw {meeting_defaults.location_cy}, ond weithiau cynhelir cyfarfod mewn man arall, felly gwiriwch bob tro.</p>
+    <p lang="en">The Council usually meets {hasPattern ? `on the ${weeksEn[wk]} ${daysEn[dy]} of each month at ${timeEn}` : 'once a month'}. See the <a href="/meetings/">Dates</a> page for the date, time and venue. The usual venue is {meeting_defaults.location_en}, but a meeting is sometimes held elsewhere, so please check each time.</p>
 
     <h3 class="sub-sh"><span lang="cy">Cyn y cyfarfod</span><span lang="en">Before the meeting</span></h3>
     <p lang="cy">Cyhoeddir yr <a href="/meetings/agendas/">agenda</a> o leiaf dri diwrnod clir cyn pob cyfarfod. Mae'n dweud beth fydd yn cael ei drafod.</p>

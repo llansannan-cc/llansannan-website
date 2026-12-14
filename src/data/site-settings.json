@@ -15,7 +15,11 @@
   },
   "meeting_defaults": {
     "location_cy": "Canolfan Addysg Bro Aled",
-    "location_en": "Bro Aled Education Centre"
+    "location_en": "Bro Aled Education Centre",
+    "auto_schedule": true,
+    "regular_week": "2",
+    "regular_weekday": "3",
+    "regular_time": "19:00"
   },
   "social": {
     "facebook": "",

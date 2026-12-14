@@ -31,7 +31,7 @@ collections:
       - name: "schedule"
         file: "src/data/meetings.json"
         label: "Meeting Schedule"
-        description: "The council's meeting calendar. Add next year's dates here each December. The 'next meeting' on the site is worked out automatically from today's date and time - nothing needs marking as past or next."
+        description: "The council meets on the 2nd Wednesday of each month at 7pm, and the site adds those meetings by itself (set under Site Settings > Usual meeting venue and pattern). Only add a meeting here when one is different: a changed date, time or venue replaces the automatic meeting for that month, and 'No meeting this month' removes it. The 'next meeting' is worked out from today's date and time - nothing needs marking as past or next."
         fields:
           - name: "schedule_2026"
             label: "Meetings"
@@ -49,6 +49,7 @@ collections:
                 widget: "select"
                 default: "19:00"
                 options: ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00","21:30","22:00"]
+              - { name: "cancelled", label: "No meeting this month", widget: "boolean", default: false, required: false, hint: "Tick this to stop the automatic meeting for this month appearing (for example if there is no meeting in August). The date you pick just needs to be in that month." }
 
   - name: "minutes"
     label: "Minutes"
@@ -284,11 +285,19 @@ collections:
               - { name: "address_cy", label: "Cyfeiriad post (Cymraeg)", widget: "string" }
               - { name: "address_en", label: "Postal address (English)", widget: "string" }
           - name: "meeting_defaults"
-            label: "Usual meeting venue"
+            label: "Usual meeting venue and pattern"
             widget: "object"
             fields:
               - { name: "location_cy", label: "Lleoliad arferol (Cymraeg)", widget: "string" }
               - { name: "location_en", label: "Usual venue (English)", widget: "string" }
+              - { name: "auto_schedule", label: "Add regular meetings automatically", widget: "boolean", default: true, hint: "When on, the site adds each month's meeting by itself using the pattern below, so you only add a meeting in the Meetings list when a date, time or venue is different." }
+              - { name: "regular_week", label: "Which week of the month", widget: "select", default: "2", options: [{ label: "First", value: "1" }, { label: "Second", value: "2" }, { label: "Third", value: "3" }, { label: "Fourth", value: "4" }] }
+              - { name: "regular_weekday", label: "Day of the week", widget: "select", default: "3", options: [{ label: "Monday", value: "1" }, { label: "Tuesday", value: "2" }, { label: "Wednesday", value: "3" }, { label: "Thursday", value: "4" }, { label: "Friday", value: "5" }] }
+              - name: "regular_time"
+                label: "Usual start time"
+                widget: "select"
+                default: "19:00"
+                options: ["09:30","10:00","14:00","18:00","18:30","19:00","19:30","20:00"]
           - name: "county_councillor"
             label: "County councillor (Conwy County Borough Council)"
             widget: "object"
