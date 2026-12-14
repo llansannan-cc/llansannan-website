@@ -111,12 +111,17 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Meetings table
+  // The table lists the latest meeting first, so the row order cannot be
+  // used to find the next one: it is the unfinished meeting with the
+  // EARLIEST end time.
   var rows = document.querySelectorAll('tr[data-end]');
-  var found = false;
+  var nextEnd = null;
   rows.forEach(function (tr) {
-    var past = tr.getAttribute('data-end') < stamp;
-    var isNext = !past && !found;
-    if (isNext) found = true;
+    var end = tr.getAttribute('data-end');
+    if (end >= stamp && (nextEnd === null || end < nextEnd)) nextEnd = end;
+  });
+  rows.forEach(function (tr) {
+    var isNext = nextEnd !== null && tr.getAttribute('data-end') === nextEnd;
     tr.classList.toggle('next-row', isNext);
     var badge = tr.querySelector('.nm-badge');
     if (badge) badge.hidden = !isNext;
