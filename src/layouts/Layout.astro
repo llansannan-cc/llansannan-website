@@ -5,6 +5,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import config from '../data/config.json';
 import pageDescriptions from '../data/page-descriptions.json';
+import settings from '../data/site-settings.json';
 
 // public/assets/* is served with an "immutable, max-age=31536000" cache
 // header (see public/_headers) -- fine for images, but it means an edit to
@@ -56,8 +57,52 @@ const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
 const looked = (pageDescriptions as Record<string, { cy: string; en: string }>)[path];
 const description_cy = descCyProp ?? looked?.cy ?? `${title_cy} - ${config.site.name_cy}`;
 const description_en = descEnProp ?? looked?.en ?? `${title_en} - ${config.site.name_en}`;
-const pageTitle =fullTitle ?? `${title_cy} / ${title_en} — ${config.site.name_cy}`;
+// Short, English-first title for search results ("Page | Council name"). The
+// Welsh page title and council name are carried in the description and in the
+// structured data below.
+const pageTitle = fullTitle ?? `${title_en} | ${config.site.name_en}`;
 const siteUrl = config.site.url;
+
+// Structured data: tells search engines this is the website of a local
+// council, with its name (in both languages), logo and contact details taken
+// from Site Settings so nothing is typed twice.
+const addrParts = String(settings.council.address_en || '').split(',').map(s => s.trim()).filter(Boolean);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'GovernmentOrganization',
+      '@id': `${siteUrl}/#organization`,
+      name: config.site.name_en,
+      alternateName: config.site.name_cy,
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/assets/img/android-chrome-512x512.png`,
+      image: `${siteUrl}/assets/img/og-image.jpg`,
+      email: settings.council.email,
+      ...(settings.council.phone ? { telephone: settings.council.phone } : {}),
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: addrParts.slice(0, -3).join(', '),
+        addressLocality: addrParts.at(-3) ?? '',
+        addressRegion: 'Conwy',
+        postalCode: addrParts.at(-1) ?? '',
+        addressCountry: 'GB'
+      },
+      areaServed: ['Llansannan', 'Bylchau', 'Groes', 'Bryn Rhyd-yr-Arian', 'Bro Aled'],
+      knowsLanguage: ['cy', 'en'],
+      ...(settings.social?.facebook ? { sameAs: [settings.social.facebook] } : {})
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: config.site.name_en,
+      alternateName: config.site.name_cy,
+      inLanguage: ['cy', 'en'],
+      publisher: { '@id': `${siteUrl}/#organization` }
+    }
+  ]
+};
 ---
 <!DOCTYPE html>
 <html lang="en-GB" data-lang="en">
@@ -65,13 +110,15 @@ const siteUrl = config.site.url;
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{pageTitle}</title>
-  <meta name="description" content={`${description_cy} | ${description_en}`}>
+  <meta name="description" content={`${description_en} | ${description_cy}`}>
   <link rel="canonical" href={canonical}>
   <link rel="alternate" hreflang="cy" href={canonical}>
   <link rel="alternate" hreflang="en" href={canonical}>
   <link rel="alternate" hreflang="x-default" href={canonical}>
   <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/assets/img/android-chrome-192x192.png" type="image/png" sizes="192x192">
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/assets/img/site.webmanifest">
 
@@ -104,15 +151,15 @@ const siteUrl = config.site.url;
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content={canonical}>
-  <meta property="og:title" content={fullTitle ?? `${title_cy} | ${title_en} — ${config.site.name_cy}`}>
+  <meta property="og:title" content={pageTitle}>
   <meta property="og:description" content={description_en}>
   <meta property="og:image" content={`${siteUrl}${ogImage}`}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Llansannan village and hills in Bro Aled, with the Llansannan Community Council name and statue emblem">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:locale" content="cy_GB">
-  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="cy_GB">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href={`/assets/css/style.css?v=${cssVersion}`}>
