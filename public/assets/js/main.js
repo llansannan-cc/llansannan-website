@@ -1,25 +1,8 @@
 /* Llansannan Community Council — main.js */
 
-/* ── Language toggle ─────────────────────────────────────────────────────── */
-function toggleLang() {
-  const html = document.documentElement;
-  const current = html.getAttribute('data-lang') || 'en';
-  const next = current === 'en' ? 'cy' : 'en';
-  html.setAttribute('data-lang', next);
-  html.setAttribute('lang', next === 'en' ? 'en-GB' : 'cy-GB');
-  try { localStorage.setItem('lang', next); } catch(e) {}
-}
-
-// Restore saved language on page load
-(function() {
-  try {
-    const saved = localStorage.getItem('lang');
-    if (saved === 'cy') {
-      document.documentElement.setAttribute('data-lang', 'cy');
-      document.documentElement.setAttribute('lang', 'cy-GB');
-    }
-  } catch(e) {}
-})();
+/* ── Language ────────────────────────────────────────────────────────────── */
+/* English and Welsh are separate pages (Welsh lives under /cy/), so the     */
+/* language switch is an ordinary link and nothing is stored in the browser. */
 
 /* ── Mobile nav ──────────────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', function() {
@@ -54,13 +37,15 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   // Mark active nav link
+  // The menu links and the page address are in the same language, so they can be compared directly.
   const currentPath = window.location.pathname;
+  const isHomeHref = h => h === '/' || h === '/cy/';
   document.querySelectorAll('.nav-links a.nav-link').forEach(link => {
     const href = link.getAttribute('href');
-    if (href && href !== '/' && currentPath.startsWith(href)) {
+    if (href && !isHomeHref(href) && currentPath.startsWith(href)) {
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');
-    } else if (href === '/' && currentPath === '/') {
+    } else if (isHomeHref(href) && currentPath === href) {
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');
     }
@@ -126,4 +111,36 @@ document.addEventListener('DOMContentLoaded', function () {
     var badge = tr.querySelector('.nm-badge');
     if (badge) badge.hidden = !isNext;
   });
+});
+
+// Cymraeg prompt: on the English pages, offer the Welsh version to visitors whose
+// browser is set to Welsh. Shown only when someone arrives from outside the site
+// (so it never nags while browsing), never redirects, and stores nothing.
+document.addEventListener('DOMContentLoaded', function () {
+  if (document.documentElement.getAttribute('data-lang') !== 'en') return;
+  var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  var wantsWelsh = langs.some(function (l) { return /^cy\b/i.test(l); });
+  if (!wantsWelsh) return;
+  var ref = document.referrer;
+  var arrivedFromOutside = !ref || ref.indexOf(location.origin) !== 0;
+  if (!arrivedFromOutside) return;
+  var alt = document.querySelector('link[rel="alternate"][hreflang="cy"]');
+  if (!alt) return;
+  var bar = document.createElement('div');
+  bar.className = 'cy-prompt';
+  bar.setAttribute('lang', 'cy');
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', 'Cymraeg');
+  var text = document.createElement('span');
+  text.textContent = 'Mae’r dudalen hon ar gael yn Gymraeg.';
+  var go = document.createElement('a');
+  go.href = alt.getAttribute('href');
+  go.textContent = 'Darllen yn Gymraeg';
+  var close = document.createElement('button');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Cau');
+  close.textContent = '×';
+  close.addEventListener('click', function () { bar.remove(); });
+  bar.appendChild(text); bar.appendChild(go); bar.appendChild(close);
+  document.body.insertBefore(bar, document.body.firstChild);
 });
