@@ -19,11 +19,14 @@ body{font-family:'Open Sans',sans-serif;color:var(--text);font-size:15px;line-he
 /* ── LANGUAGE BAR & TOGGLE ──────────────────────────────────────────────────── */
 .lang-bar{background:var(--primary-dark);text-align:right;padding:0.25rem 1.5rem;font-size:0.72rem}
 .lang-toggle{background:transparent;border:1px solid rgba(255,255,255,0.4);color:rgba(255,255,255,0.85);padding:0.18rem 0.65rem;border-radius:3px;font-size:0.72rem;cursor:pointer;font-family:'Open Sans',sans-serif;letter-spacing:0.05em;transition:all 0.15s}
+a.lang-toggle{display:inline-block;text-decoration:none}
 .lang-toggle:hover{background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.7)}
 
 /* ── LANGUAGE DISPLAY ───────────────────────────────────────────────────────── */
 html[data-lang="cy"] [lang="en"]{display:none!important}
 html:not([data-lang="cy"]) [lang="cy"]{display:none!important}
+/* The language switch carries the OTHER language's lang attribute, so it must never be hidden by the two rules above. */
+html[data-lang] a.lang-toggle[lang]{display:inline-block!important}
 
 /* ── NAV ────────────────────────────────────────────────────────────────────── */
 /* z-index:1001 -- must beat Leaflet's own controls/panes (the ward map
@@ -503,3 +506,9 @@ ul.dropdown li a:hover{background:var(--primary);color:#fff}
 .page-home .qa-band .home-action{border:1px solid #b9c6d4;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
 .page-home .qa-band .home-action:hover{border-color:var(--primary-dark);box-shadow:0 3px 10px rgba(0,0,0,0.12)}
 @media (max-width:760px){.page-home .site-wrap + .site-wrap{margin-top:1rem}.page-home .qa-band .content{padding:1.25rem 1rem}}
+
+/* Cymraeg prompt (English pages, Welsh browsers). lang="cy" is hidden on English pages by default, so override. */
+html[data-lang] .cy-prompt[lang]{display:flex!important;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;background:#2b4f72;color:#fff;padding:.6rem 1rem;font-size:1rem}
+.cy-prompt a{color:#fff;font-weight:700;text-decoration:underline}
+.cy-prompt a:focus-visible,.cy-prompt button:focus-visible{outline:3px solid #f2c27a;outline-offset:2px}
+.cy-prompt button{background:none;border:0;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;padding:0 .4rem}

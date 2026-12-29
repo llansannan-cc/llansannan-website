@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import config from '../data/config.json';
 import pageDescriptions from '../data/page-descriptions.json';
 import settings from '../data/site-settings.json';
+import { cyPath } from '../lib/cy-path.mjs';
 
 // public/assets/* is served with an "immutable, max-age=31536000" cache
 // header (see public/_headers) -- fine for images, but it means an edit to
@@ -35,8 +36,10 @@ interface Props {
   ogImage?: string;
   pageClass?: string;
   preloadImage?: string;
-  /** Optional: use instead of the automatic "Welsh / English — council name" title (for Google). */
+  /** Optional: use instead of the automatic "English title | council name" title (for Google). */
   fullTitle?: string;
+  /** Optional: Welsh version of fullTitle for the /cy/ copy of the page. */
+  fullTitle_cy?: string;
 }
 
 const {
@@ -48,7 +51,8 @@ const {
   ogImage = '/assets/img/og-image.jpg',
   pageClass = '',
   preloadImage,
-  fullTitle
+  fullTitle,
+  fullTitle_cy
 } = Astro.props;
 
 // Each page gets its own meta description: one passed in by the page wins,
@@ -61,7 +65,17 @@ const description_en = descEnProp ?? looked?.en ?? `${title_en} - ${config.site.
 // Welsh page title and council name are carried in the description and in the
 // structured data below.
 const pageTitle = fullTitle ?? `${title_en} | ${config.site.name_en}`;
+const pageTitleCy = fullTitle_cy ?? fullTitle ?? `${title_cy} | ${config.site.name_cy}`;
 const siteUrl = config.site.url;
+
+// The site is built once per language: English at the normal address and
+// Welsh under /cy/. This file renders the English page (with the Welsh title
+// and description carried along as hidden hints); scripts/build-languages.mjs
+// then writes the /cy/ copy and trims each copy down to its own language.
+const enUrl = `${siteUrl}${path}`;
+const isNotFound = path.startsWith('/404');
+const cySwitchHref = isNotFound ? '/cy/' : cyPath(path);
+const cyUrl = `${siteUrl}${cySwitchHref}`;
 
 // Structured data: tells search engines this is the website of a local
 // council, with its name (in both languages), logo and contact details taken
@@ -110,11 +124,13 @@ const structuredData = {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{pageTitle}</title>
-  <meta name="description" content={`${description_en} | ${description_cy}`}>
+  <meta name="description" content={description_en}>
+  <meta name="ll:title-cy" content={pageTitleCy}>
+  <meta name="ll:description-cy" content={description_cy}>
   <link rel="canonical" href={canonical}>
-  <link rel="alternate" hreflang="cy" href={canonical}>
-  <link rel="alternate" hreflang="en" href={canonical}>
-  <link rel="alternate" hreflang="x-default" href={canonical}>
+  {!isNotFound && <link rel="alternate" hreflang="en" href={enUrl}>}
+  {!isNotFound && <link rel="alternate" hreflang="cy" href={cyUrl}>}
+  {!isNotFound && <link rel="alternate" hreflang="x-default" href={enUrl}>}
   <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/assets/img/android-chrome-192x192.png" type="image/png" sizes="192x192">
@@ -151,6 +167,7 @@ const structuredData = {
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content={canonical}>
+  <meta property="og:site_name" content={config.site.name_en}>
   <meta property="og:title" content={pageTitle}>
   <meta property="og:description" content={description_en}>
   <meta property="og:image" content={`${siteUrl}${ogImage}`}>
@@ -180,11 +197,8 @@ const structuredData = {
   </a>
 
   <!-- Language toggle bar -->
-  <div class="lang-bar" role="navigation" aria-label="Language selection">
-    <button class="lang-toggle" onclick="toggleLang()" aria-label="Switch language / Newid iaith">
-      <span lang="cy">English</span>
-      <span lang="en">Cymraeg</span>
-    </button>
+  <div class="lang-bar" role="navigation" aria-label="Language / Iaith">
+    <a class="lang-toggle" data-keep data-lang-switch href={cySwitchHref} lang="cy" hreflang="cy">Cymraeg</a>
   </div>
 
   <Navigation />
@@ -209,6 +223,8 @@ const structuredData = {
   /* Bilingual show/hide */
   html[data-lang="cy"] [lang="en"] { display: none !important; }
   html:not([data-lang="cy"]) [lang="cy"] { display: none !important; }
+  /* The language switch carries the OTHER language's lang attribute; never hide it. */
+  html[data-lang] a.lang-toggle[lang] { display: inline-block !important; }
 
   /* Skip link */
   .skip-link {

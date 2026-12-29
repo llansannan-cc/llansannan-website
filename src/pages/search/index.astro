@@ -23,11 +23,21 @@ import Layout from '../../layouts/Layout.astro';
       new PagefindUI({
         element: '#search',
         showImages: false,
-        translations: {
-          placeholder: document.documentElement.dataset.lang === 'en'
-            ? 'Search the website...'
-            : 'Chwilio\'r wefan...'
-        }
+        translations: document.documentElement.dataset.lang === 'en'
+          ? { placeholder: 'Search the website...' }
+          : {
+              placeholder: "Chwilio'r wefan...",
+              clear_search: 'Clirio',
+              load_more: 'Llwytho mwy o ganlyniadau',
+              search_label: "Chwilio'r wefan",
+              filters_label: 'Hidlyddion',
+              zero_results: 'Dim canlyniadau ar gyfer [SEARCH_TERM]',
+              many_results: '[COUNT] canlyniad ar gyfer [SEARCH_TERM]',
+              one_result: '[COUNT] canlyniad ar gyfer [SEARCH_TERM]',
+              alt_search: 'Dim canlyniadau ar gyfer [SEARCH_TERM]. Dangos canlyniadau ar gyfer [DIFFERENT_TERM] yn lle',
+              search_suggestion: 'Dim canlyniadau ar gyfer [SEARCH_TERM]. Rhowch gynnig ar un o\'r canlynol:',
+              searching: 'Chwilio am [SEARCH_TERM]...'
+            }
       });
     }
   });
