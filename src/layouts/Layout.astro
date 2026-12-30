@@ -159,10 +159,11 @@ const structuredData = {
        URL's own "display=swap" param means text still renders immediately
        in a fallback font and swaps to the webfont once it arrives, so this
        is a pure win with no added flash-of-invisible-text risk. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;500;600&display=swap"></noscript>
+  <!-- Fonts are served from this site (no Google request). The two most-used
+       faces are preloaded; the rest load on demand via unicode-range. -->
+  <link rel="preload" href="/assets/fonts/open-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
